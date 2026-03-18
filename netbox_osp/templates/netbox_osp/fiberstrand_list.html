@@ -1,50 +1,21 @@
 {% extends 'generic/object_list.html' %}
-{% load render_table from django_tables2 %}
+{% load helpers %}
 
-{% block content %}
-  <div class="row">
-    <div class="col col-md-12">
-      <div class="card">
-        <div class="card-body" id="object_list">
-          {% render_table table %}
-        </div>
-        
-        <style>
-          .table-container ul.pagination { display: none !important; }
-        </style>
-        <div class="card-footer d-flex justify-content-between align-items-center noprint">
-          <nav>
-            <ul class="pagination pagination-sm mb-0">
-              {% if table.page.has_previous %}
-                <li class="page-item"><a class="page-link" href="?{{ table.prefixed_page_field }}={{ table.page.previous_page_number }}{% if request.GET.per_page %}&per_page={{ request.GET.per_page }}{% endif %}">‹</a></li>
-              {% else %}
-                <li class="page-item disabled"><span class="page-link">‹</span></li>
-              {% endif %}
-              
-              <li class="page-item active"><span class="page-link">{{ table.page.number }}</span></li>
-              
-              {% if table.page.has_next %}
-                <li class="page-item"><a class="page-link" href="?{{ table.prefixed_page_field }}={{ table.page.next_page_number }}{% if request.GET.per_page %}&per_page={{ request.GET.per_page }}{% endif %}">›</a></li>
-              {% else %}
-                <li class="page-item disabled"><span class="page-link">›</span></li>
-              {% endif %}
-            </ul>
-          </nav>
-          <span class="text-muted small">
-            显示 {{ table.page.start_index }}-{{ table.page.end_index }} 共 {{ table.paginator.count }}
-          </span>
-          <div class="dropdown">
-            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
-              每页 {{ request.GET.per_page|default:"25" }}
-            </button>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-content" href="?per_page=25">25</a></li>
-              <li><a class="dropdown-content" href="?per_page=50">50</a></li>
-              <li><a class="dropdown-content" href="?per_page=100">100</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+{% block head %}
+{{ block.super }}
+<style>
+    .badge.bg-brown, .badge.text-bg-brown {
+        background-color: #8B4513 !important;
+        color: #ffffff !important;
+    }
+    .badge.bg-white, .badge.text-bg-white {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border: 1px solid #ced4da !important;
+    }
+</style>
+{% endblock %}
+
+{% block extra_controls %}
+<!-- 扩展按钮 -->
 {% endblock %}

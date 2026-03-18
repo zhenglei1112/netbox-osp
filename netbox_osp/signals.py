@@ -1,7 +1,7 @@
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from .models import OSPCable, FiberStrand
-from .constants import TIA_598_COLORS
+from .constants import FiberColorChoices
 
 @receiver(post_save, sender=OSPCable)
 def generate_fiber_strands(sender, instance, created, **kwargs):
@@ -14,8 +14,8 @@ def generate_fiber_strands(sender, instance, created, **kwargs):
             tube_index = (index // 12) % 12 
             fiber_index = index % 12
             
-            tube_color = TIA_598_COLORS[tube_index][0]
-            fiber_color = TIA_598_COLORS[fiber_index][0]
+            tube_color = FiberColorChoices.CHOICES[tube_index][0]
+            fiber_color = FiberColorChoices.CHOICES[fiber_index][0]
             
             strands_to_create.append(
                 FiberStrand(

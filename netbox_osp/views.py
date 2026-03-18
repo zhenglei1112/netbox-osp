@@ -19,6 +19,12 @@ class OSPCableEditView(generic.ObjectEditView):
 class OSPCableDeleteView(generic.ObjectDeleteView):
     queryset = models.OSPCable.objects.all()
 
+class OSPCableBulkImportView(generic.BulkImportView):
+    queryset = models.OSPCable.objects.all()
+    model = models.OSPCable
+    model_form = forms.OSPCableImportForm
+    table = tables.OSPCableTable
+
 # FiberStrand Views
 class FiberStrandListView(generic.ObjectListView):
     queryset = models.FiberStrand.objects.all()
@@ -36,3 +42,9 @@ class FiberStrandEditView(generic.ObjectEditView):
 
 class FiberStrandDeleteView(generic.ObjectDeleteView):
     queryset = models.FiberStrand.objects.all()
+
+class FiberStrandBulkImportView(generic.BulkImportView):
+    queryset = models.FiberStrand.objects.all()
+    model = models.FiberStrand
+    model_form = forms.FiberStrandImportForm
+    table = tables.FiberStrandTable

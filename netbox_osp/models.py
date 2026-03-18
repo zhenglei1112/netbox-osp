@@ -1,6 +1,6 @@
 from django.db import models
 from netbox.models import NetBoxModel
-from .constants import TIA_598_COLORS
+from .constants import FiberColorChoices, FiberStrandStatusChoices
 
 class OSPCable(NetBoxModel):
     name = models.CharField(max_length=100, unique=True, verbose_name="光缆名称/编号")
@@ -27,17 +27,12 @@ class FiberStrand(NetBoxModel):
         verbose_name="所属光缆"
     )
     number = models.PositiveIntegerField(verbose_name="芯号")
-    tube_color = models.CharField(max_length=20, choices=TIA_598_COLORS, verbose_name="束管颜色")
-    fiber_color = models.CharField(max_length=20, choices=TIA_598_COLORS, verbose_name="纤芯颜色")
+    tube_color = models.CharField(max_length=20, choices=FiberColorChoices, verbose_name="束管颜色")
+    fiber_color = models.CharField(max_length=20, choices=FiberColorChoices, verbose_name="纤芯颜色")
     
     status = models.CharField(
         max_length=30, 
-        choices=[
-            ('available', '空闲'), 
-            ('spliced', '已熔接'), 
-            ('terminated', '已成端'), 
-            ('bad', '坏芯')
-        ],
+        choices=FiberStrandStatusChoices,
         default='available',
         verbose_name="状态"
     )
@@ -54,3 +49,12 @@ class FiberStrand(NetBoxModel):
     def get_absolute_url(self):
         from django.urls import reverse
         return reverse('plugins:netbox_osp:fiberstrand', args=[self.pk])
+
+    def get_tube_color_color(self):
+        return FiberColorChoices.colors.get(self.tube_color)
+
+    def get_fiber_color_color(self):
+        return FiberColorChoices.colors.get(self.fiber_color)
+
+    def get_status_color(self):
+        return FiberStrandStatusChoices.colors.get(self.status)

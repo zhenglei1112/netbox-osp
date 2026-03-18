@@ -1,0 +1,56 @@
+{% extends 'generic/object.html' %}
+{% load helpers %}
+
+{% block head %}
+{{ block.super }}
+<style>
+    .badge.bg-brown, .badge.text-bg-brown {
+        background-color: #8B4513 !important;
+        color: #ffffff !important;
+    }
+    .badge.bg-white, .badge.text-bg-white {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border: 1px solid #ced4da !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col col-md-6">
+        <div class="card">
+            <h5 class="card-header">纤芯属性</h5>
+            <div class="card-body">
+                <table class="table table-hover attr-table">
+                    <tr>
+                        <th scope="row">归属光缆</th>
+                        <td>{{ object.cable|linkify }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">芯号</th>
+                        <td>{{ object.number }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">束管颜色</th>
+                        <td>{% badge object.get_tube_color_display bg_color=object.get_tube_color_color %}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">纤芯颜色</th>
+                        <td>{% badge object.get_fiber_color_display bg_color=object.get_fiber_color_color %}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">状态</th>
+                        <td>{% badge object.get_status_display bg_color=object.get_status_color %}</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        {% include 'inc/panels/custom_fields.html' %}
+    </div>
+    <div class="col col-md-6">
+        {% include 'inc/panels/tags.html' %}
+        {% include 'inc/panels/comments.html' %}
+    </div>
+</div>
+{% endblock content %}

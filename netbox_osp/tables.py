@@ -1,10 +1,10 @@
 import django_tables2 as tables
-from netbox.tables import NetBoxTable, ChoiceFieldColumn
+from netbox.tables import NetBoxTable, ChoiceFieldColumn, columns
 from .models import OSPCable, FiberStrand
 
 class OSPCableTable(NetBoxTable):
     name = tables.Column(linkify=True)
-    tags = tables.TagColumn(url_name='plugins:netbox_osp:ospcable_list')
+    tags = columns.TagColumn(url_name='plugins:netbox_osp:ospcable_list')
 
     class Meta(NetBoxTable.Meta):
         model = OSPCable
