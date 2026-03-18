@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netbox-osp"
+version = "0.1.0"
+authors = [
+  { name="OSP Team", email="osp@example.com" },
+]
+description = "Netbox Outside Plant (OSP) management plugin"
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["netbox", "plugin", "osp", "fiber", "otn"]
+license = {text = "MIT"}
+
+dependencies = [
+    'Django>=4.2',
+]
+
+[tool.setuptools]
+packages = [
+    "netbox_osp",
+]
+package-data = { "netbox_osp" = ["**/*", "templates/**"] }
